@@ -10,10 +10,14 @@ EternLink_UI/
 │   ├── v1.0.0/                  # 版本1.0.0
 │   │   ├── index.html           # 主HTML文件
 │   │   └── CHANGELOG.md         # 版本更新日志
-│   ├── v1.1.0/                  # 版本1.1.0（当前）
+│   ├── v1.1.0/                  # 版本1.1.0
 │   │   ├── index.html           # 主HTML文件
 │   │   └── CHANGELOG.md         # 版本更新日志
-│   └── README.md                # 组件说明文档
+│   ├── v1.2.0/                  # 版本1.2.0（当前）
+│   │   ├── index.html           # 主HTML文件
+│   │   └── CHANGELOG.md         # 版本更新日志
+│   ├── README.md                # 组件说明文档
+│   └── VERSION_COMPARISON.md    # 版本对比指南
 ├── README.md                    # 项目说明文档
 ├── VERSION_CONTROL_GUIDE.md    # 版本管理指南
 └── LICENSE                      # 许可证
@@ -22,13 +26,14 @@ EternLink_UI/
 ## UI组件列表
 
 ### 1. Kickstarter Poster
-- **当前版本**: v1.1.0 (2025-12-01)
+- **当前版本**: v1.2.0 (2025-12-01)
 - **用途**: EternLink Kickstarter众筹活动海报
 - **技术栈**: HTML, Tailwind CSS, Chart.js
 - **特性**:
   - 响应式设计
   - 交互式数据可视化（风险对比图表）
   - 家庭计划3-of-5机制展示
+  - AI法律合规Beta路线图（v1.2.0+）
   - 深色主题
   - 无SVG依赖
 - **详情**: [组件文档](kickstarter-poster/README.md)

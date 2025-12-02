@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EternLink: Digital Legacy Infographic</title>
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js --><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Palette Configuration & Custom Styles --><!--
+        Selected Palette: "Cyber Security & Trust" (High Contrast)
+        Primary Dark: #0f172a (Slate 900)
+        Text Light: #f1f5f9 (Slate 100)
+        Accent Cyan: #06b6d4 (Cyan 500)
+        Accent Green: #10b981 (Emerald 500)
+        Accent Purple: #8b5cf6 (Violet 500)
+        Accent Red: #f43f5e (Rose 500)
+    --><style>
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Responsive Chart Container - CRITICAL REQUIREMENT */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width to prevent excessive stretching */
+            height: 300px;    /* Base height */
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Mobile height adjustment */
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 250px;
+            }
+        }
+
+        /* Desktop height adjustment */
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 1rem;
+        }
+
+        /* Custom Typography */
+        h1, h2, h3 {
+            letter-spacing: -0.025em;
+        }
+    </style>
+
+    <!--
+        PLAN SUMMARY:
+        1. Hero Section: Hook regarding "Digital Island" risk.
+        2. The Crisis: Visualizing the Single Point of Failure.
+        3. The Solution (Mechanism): Risk Reduction Chart.
+        4. Family Plan Benefits (NEW): 3-of-5 Resilience and Key Breakdown.
+        5. The Protocol: Dead Man's Switch Timeline (HTML/CSS).
+        6. Kickstarter Rewards (Economics): Tier Savings Analysis (Bar Chart) + Benefit Cards.
+        7. Beta Feature (NEW): AI Legal Compliance Analysis.
+
+        VISUALIZATION CHOICES (NO SVG):
+        - Risk Reduction Chart (Doughnut): To show the stark contrast in risk.
+        - 3-of-5 Key Breakdown: Structured HTML/CSS Diagram.
+        - Bar Chart: To compare Crowdfunding Price vs Actual Value (Savings).
+        - CSS Diagrams: Used for process flows instead of Mermaid/SVG.
+    --></head>
+<body class="antialiased">
+
+    <!-- Navigation / Header --><nav class="sticky top-0 z-50 bg-slate-900/90 border-b border-slate-700 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-2">🔒</span>
+                    <span class="font-bold text-xl text-cyan-400">EternLink</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <span class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium cursor-pointer">The Crisis</span>
+                        <span class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium cursor-pointer">Solution</span>
+                        <span class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium cursor-pointer">Tiers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content --><main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- Section 1: Introduction --><section class="text-center space-y-6">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">
+                Secure Your Digital Legacy
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto">
+                Transforming cryptocurrency, NFTs, and digital assets into inheritable family wealth. Don't let your assets become a "Digital Island."
+            </p>
+        </section>
+
+        <!-- Section 2: The Crisis --><section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="text-3xl font-bold text-white border-l-4 border-red-500 pl-4">
+                    The Single Point of Failure
+                </h2>
+                <p class="text-slate-300 leading-relaxed">
+                    Billions in digital value vanish annually. Why? Because traditional cold wallets rely on a single mnemonic phrase. If lost, or if the owner passes away unexpectedly, the assets are locked forever.
+                </p>
+                <div class="glass-card p-6 shadow-lg shadow-red-500/10">
+                    <h3 class="text-xl font-semibold text-red-400 mb-2">The Risk Reality</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="mr-2 text-red-500">❌</span>
+                            <span>Lose Mnemonic = <strong>Total Loss</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-red-500">❌</span>
+                            <span>Unexpected Death = <strong>Family Locked Out</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-red-500">❌</span>
+                            <span>Sharing Keys = <strong>Security Compromise</strong></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Visualization: The Gap --><div class="flex flex-col items-center justify-center space-y-4">
+                <div class="w-full text-center mb-4">
+                    <span class="text-6xl font-black text-slate-700">BILLIONS</span>
+                    <br>
+                    <span class="text-lg text-slate-400">Lost annually in inaccessible crypto</span>
+                </div>
+                <!-- CSS-based Diagram (No SVG) --><div class="relative w-64 h-64 bg-slate-800 rounded-full flex items-center justify-center border-4 border-slate-700">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🏝️</div>
+                        <div class="text-sm font-bold text-slate-400">Digital Island</div>
+                        <div class="text-xs text-slate-500 mt-1">Inaccessible Wealth</div>
+                    </div>
+                    <!-- Orbiting Elements --><div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">No Access</div>
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">Lost Keys</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The 2-of-3 Mechanism (now Risk Reduction) --><section class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold text-white">The Solution: Risk Reduction with EternLink</h2>
+                <p class="text-slate-300">
+                    EternLink's innovative 2-of-3 system significantly reduces the risk of losing access to your digital assets, transforming cold wallets into inheritable family wealth.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- NEW Chart Container: Risk Comparison --><div class="glass-card p-6 flex flex-col items-center">
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Asset Loss Risk Comparison</h3>
+                    <div class="grid grid-cols-2 gap-4 w-full">
+                        <div class="chart-container">
+                            <canvas id="traditionalRiskChart"></canvas>
+                            <p class="text-xs text-center text-slate-500 mt-2">Traditional Cold Wallet</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="eternlinkRiskChart"></canvas>
+                            <p class="text-xs text-center text-slate-500 mt-2">With EternLink (2-of-3)</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-center text-slate-500 mt-4">
+                        *Illustrative data representing the reduction of asset loss risk.
+                    </p>
+                </div>
+
+                <!-- Text Context for Individual Protection Plan --><div class="space-y-6">
+                    <div class="glass-card p-4 border-l-4 border-emerald-500">
+                        <h4 class="font-bold text-white flex items-center"><span class="text-2xl mr-2">✅</span> Individual Protection Plan</h4>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Our 2-of-3 system locally encrypts your mnemonic into three parts: one for **you**, one securely on your **device**, and one **on-chain** with EternLink.
+                        </p>
+                    </div>
+                    <div class="glass-card p-4 border-l-4 border-cyan-500">
+                        <h4 class="font-bold text-white flex items-center"><span class="text-2xl mr-2">🛡️</span> Enhanced Security</h4>
+                        <p class="text-sm text-slate-400 mt-1">
+                            No single point of failure. Your assets are safeguarded against accidental loss or incapacitation.
+                        </p>
+                    </div>
+                    <div class="glass-card p-4 border-l-4 border-violet-500">
+                        <h4 class="font-bold text-white flex items-center"><span class="text-2xl mr-2">👨‍👩‍👧‍👦</span> Inheritable by Design</h4>
+                        <p class="text-sm text-slate-400 mt-1">
+                            With our "Dead Man's Switch" protocol, your digital legacy is secured for your beneficiaries.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Family Plan Benefits (3-of-5) --><section class="space-y-8 bg-slate-800/50 p-8 rounded-3xl border border-emerald-500/50">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold text-white">Family Plan: 3-of-5 Enhanced Resilience</h2>
+                <p class="text-slate-300">
+                    The Family tier moves beyond individual protection to enable secure, joint digital asset management, offering higher security and multi-party control for households.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                <!-- Key Management Breakdown (CSS/HTML Diagram - No SVG) --><div class="md:col-span-2 space-y-4">
+                    <h3 class="text-xl font-bold text-emerald-400 border-b border-slate-700 pb-2">3-of-5 Key Distribution</h3>
+                    <div class="grid grid-cols-5 gap-3 text-center">
+                        <div class="p-3 glass-card border-l-4 border-cyan-500">
+                            <span class="text-2xl block mb-1">🔑</span>
+                            <span class="text-xs text-slate-300 font-semibold">Key 1 (You)</span>
+                        </div>
+                        <div class="p-3 glass-card border-l-4 border-cyan-500">
+                            <span class="text-2xl block mb-1">📱</span>
+                            <span class="text-xs text-slate-300 font-semibold">Key 2 (Device)</span>
+                        </div>
+                        <div class="p-3 glass-card border-l-4 border-violet-500">
+                            <span class="text-2xl block mb-1">🤝</span>
+                            <span class="text-xs text-slate-300 font-semibold">Key 3 (Beneficiary)</span>
+                        </div>
+                        <div class="p-3 glass-card border-l-4 border-slate-500/50">
+                            <span class="text-2xl block mb-1">☁️</span>
+                            <span class="text-xs text-slate-300 font-semibold">Key 4 (Platform A)</span>
+                        </div>
+                        <div class="p-3 glass-card border-l-4 border-slate-500/50">
+                            <span class="text-2xl block mb-1">⛓️</span>
+                            <span class="text-xs text-slate-300 font-semibold">Key 5 (Platform B)</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-center text-slate-400 pt-3">
+                        <strong class="text-emerald-400">Recovery Threshold:</strong> Any 3 of these 5 keys can unlock the family asset vault.
+                    </p>
+                </div>
+
+                <!-- Benefits --><div class="space-y-4">
+                    <h3 class="text-xl font-bold text-emerald-400 border-b border-slate-700 pb-2 md:col-span-1">Key Family Advantages</h3>
+                    <div class="glass-card p-4 border-l-4 border-emerald-500">
+                        <h4 class="font-bold text-white flex items-center"><span class="text-xl mr-2">🔗</span> Joint Management</h4>
+                        <p class="text-sm text-slate-400 mt-1">Allows multiple family members/beneficiaries to hold a key shard, enhancing collaborative recovery.</p>
+                    </div>
+                    <div class="glass-card p-4 border-l-4 border-violet-500">
+                        <h4 class="font-bold text-white flex items-center"><span class="text-xl mr-2">📈</span> High Resilience</h4>
+                        <p class="text-sm text-slate-400 mt-1">Requires 3 keys, offering superior resilience against the loss of a single person or device.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Protocol (Dead Man's Switch) --><section class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-white">The Protocol: How Inheritance Works</h2>
+                <p class="text-slate-300 mt-2">A fail-safe process that activates only when absolutely necessary.</p>
+            </div>
+
+            <!-- CSS Timeline (No SVG) --><div class="relative py-8">
+                <!-- Vertical Line --><div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-slate-700 transform md:-translate-x-1/2"></div>
+
+                <!-- Step 1 --><div class="relative flex flex-col md:flex-row items-center mb-12">
+                    <div class="flex-1 w-full md:text-right pr-0 md:pr-12 pl-20 md:pl-0 mb-4 md:mb-0">
+                        <h3 class="text-xl font-bold text-slate-200">1. Inactivity Detected</h3>
+                        <p class="text-slate-400 text-sm">Prolonged silence on the platform triggers the initial alert.</p>
+                    </div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 bg-slate-900 border-4 border-cyan-500 rounded-full transform -translate-x-1/2 flex items-center justify-center z-10">
+                        <span class="text-xs">⚠️</span>
+                    </div>
+                    <div class="flex-1 w-full hidden md:block"></div>
+                </div>
+
+                <!-- Step 2 --><div class="relative flex flex-col md:flex-row items-center mb-12">
+                    <div class="flex-1 w-full hidden md:block"></div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 bg-slate-900 border-4 border-yellow-500 rounded-full transform -translate-x-1/2 flex items-center justify-center z-10">
+                        <span class="text-xs">📞</span>
+                    </div>
+                    <div class="flex-1 w-full pl-20 md:pl-12">
+                        <h3 class="text-xl font-bold text-slate-200">2. Verification Attempts</h3>
+                        <p class="text-slate-400 text-sm">We try to reach you via Email, SMS, and App notifications.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 --><div class="relative flex flex-col md:flex-row items-center mb-12">
+                    <div class="flex-1 w-full md:text-right pr-0 md:pr-12 pl-20 md:pl-0 mb-4 md:mb-0">
+                        <h3 class="text-xl font-bold text-slate-200">3. Protocol Activation</h3>
+                        <p class="text-slate-400 text-sm">If no response, the Platform Key (Key 3) is released securely.</p>
+                    </div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 bg-slate-900 border-4 border-red-500 rounded-full transform -translate-x-1/2 flex items-center justify-center z-10">
+                        <span class="text-xs">🔓</span>
+                    </div>
+                    <div class="flex-1 w-full hidden md:block"></div>
+                </div>
+
+                <!-- Step 4 --><div class="relative flex flex-col md:flex-row items-center">
+                    <div class="flex-1 w-full hidden md:block"></div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 bg-slate-900 border-4 border-emerald-500 rounded-full transform -translate-x-1/2 flex items-center justify-center z-10">
+                        <span class="text-xs">✅</span>
+                    </div>
+                    <div class="flex-1 w-full pl-20 md:pl-12">
+                        <h3 class="text-xl font-bold text-emerald-400">4. Asset Restoration</h3>
+                        <p class="text-slate-400 text-sm">Beneficiary combines Key 3 + Key 2 to unlock the legacy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Kickstarter Rewards (Economics) --><section class="space-y-8 bg-slate-800/50 p-8 rounded-3xl">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-white">Back Us on Kickstarter</h2>
+                <p class="text-slate-300 mt-2">Exclusive early-bird pricing for early adopters.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Price Comparison Chart --><div class="glass-card p-6 flex flex-col justify-center">
+                    <h3 class="text-lg font-semibold text-white mb-4 text-center">Value vs. Pledge</h3>
+                    <div class="chart-container">
+                        <canvas id="pricingChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-500 mt-4">
+                        Visualizing the significant savings across all three tiers.
+                    </p>
+                </div>
+
+                <!-- Tier Cards --><div class="space-y-4">
+                    <!-- Tier 1 --><div class="bg-slate-700/50 p-4 rounded-xl border border-slate-600 hover:border-cyan-500 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-white">Tier 1: Individual</h4>
+                            <span class="bg-cyan-500 text-slate-900 text-xs font-bold px-2 py-1 rounded">$59 (Save 45%)</span>
+                        </div>
+                        <p class="text-sm text-slate-400">1-Year Subscription. 2-of-3 Mechanism. Protects personal cold wallet mnemonic.</p>
+                    </div>
+
+                    <!-- Tier 2 --><div class="bg-slate-700/50 p-4 rounded-xl border border-slate-600 hover:border-emerald-500 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-white">Tier 2: Family Upgrade</h4>
+                            <span class="bg-emerald-500 text-slate-900 text-xs font-bold px-2 py-1 rounded">$79 (Save 62%)</span>
+                        </div>
+                        <p class="text-sm text-slate-400">1-Year Subscription. 3-of-5 Mechanism. Jointly managed family asset resilience.</p>
+                    </div>
+
+                    <!-- Tier 3 --><div class="bg-gradient-to-r from-violet-900/50 to-fuchsia-900/50 p-4 rounded-xl border border-violet-500">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-white">Tier 3: Pioneer & Beta</h4>
+                            <span class="bg-violet-500 text-white text-xs font-bold px-2 py-1 rounded">$149 (Save 64%)</span>
+                        </div>
+                        <p class="text-sm text-slate-300">2-Year Family Plan + Exclusive Beta Access (AI Compliance features).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Beta Roadmap (AI Compliance) --><section class="space-y-8 bg-slate-900/70 p-8 rounded-3xl border-2 border-violet-500">
+            <div class="text-center max-w-4xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold text-violet-400 flex items-center justify-center">
+                    <span class="text-4xl mr-3">🚀</span>
+                    Pioneer Beta Roadmap: AI Legal Compliance (Phase 2)
+                </h2>
+                <p class="text-slate-300">
+                    For Tier 3 backers, you will get exclusive access to EternLink's key features launching in the next year. We are expanding digital security into legal compliance, building the true family-grade digital inheritance management tool.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="glass-card p-6 border-l-4 border-violet-500 space-y-3">
+                    <span class="text-4xl block text-violet-500">✍️</span>
+                    <h3 class="text-xl font-bold text-white">Localized Will Drafting</h3>
+                    <p class="text-sm text-slate-400">Use the AI Assistant on your local device to quickly draft your digital will, converting wishes into structured documents.</p>
+                </div>
+
+                <div class="glass-card p-6 border-l-4 border-violet-500 space-y-3">
+                    <span class="text-4xl block text-violet-500">⚖️</span>
+                    <h3 class="text-xl font-bold text-white">Legal Compliance Analysis</h3>
+                    <p class="text-sm text-slate-400">AI provides real-time review of the draft's legal compliance, offering suggestions based on regional regulations.</p>
+                </div>
+
+                <div class="glass-card p-6 border-l-4 border-violet-500 space-y-3">
+                    <span class="text-4xl block text-violet-500">📁</span>
+                    <h3 class="text-xl font-bold text-white">Encryption & Management</h3>
+                    <p class="text-sm text-slate-400">The compliant will file is encrypted using the 2-of-3 or 3-of-5 mechanism, becoming part of the family asset management vault.</p>
+                </div>
+            </div>
+            <p class="text-center text-xs text-slate-500 mt-4">
+                *This feature is a Beta preview and will be rolled out to Tier 3 backers over the next year.
+            </p>
+        </section>
+
+        <!-- Footer --><footer class="text-center text-slate-500 py-12 border-t border-slate-800">
+            <p class="mb-4">EternLink Phase 1 Crowdfunding Campaign</p>
+            <p class="text-sm">Join us to lock in the eternal security of your digital legacy.</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript for Charts --><script>
+        // --- UTILITY: Label Wrapping Logic (16 chars) ---
+        function wrapLabel(str, maxChars) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- Common Tooltip Config ---
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- NEW CHART 1: Traditional Risk (Doughnut) ---
+        const traditionalRiskCtx = document.getElementById('traditionalRiskChart').getContext('2d');
+        new Chart(traditionalRiskCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['High Risk of Loss', 'Low Risk of Loss'],
+                datasets: [{
+                    data: [85, 15], // 85% high risk for traditional
+                    backgroundColor: ['#f43f5e', '#10b981'], // Red for high risk, Green for low
+                    borderColor: '#0f172a',
+                    borderWidth: 4,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#cbd5e1', font: { size: 12 }, boxWidth: 10 }
+                    },
+                    tooltip: commonTooltipOptions,
+                    title: {
+                        display: true,
+                        text: 'Traditional Cold Wallet Risk',
+                        color: '#f1f5f9',
+                        font: { size: 14, weight: 'bold' }
+                    }
+                }
+            }
+        });
+
+        // --- NEW CHART 2: EternLink Risk (Doughnut) ---
+        const eternlinkRiskCtx = document.getElementById('eternlinkRiskChart').getContext('2d');
+        new Chart(eternlinkRiskCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['High Risk of Loss', 'Low Risk of Loss'],
+                datasets: [{
+                    data: [5, 95], // 5% high risk for EternLink (illustrative)
+                    backgroundColor: ['#f43f5e', '#10b981'],
+                    borderColor: '#0f172a',
+                    borderWidth: 4,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#cbd5e1', font: { size: 12 }, boxWidth: 10 }
+                    },
+                    tooltip: commonTooltipOptions,
+                    title: {
+                        display: true,
+                        text: 'EternLink 2-of-3 System Risk',
+                        color: '#f1f5f9',
+                        font: { size: 14, weight: 'bold' }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: Pricing (Bar) ---
+        const pricingCtx = document.getElementById('pricingChart').getContext('2d');
+        const rawPriceLabels = ["Tier 1: Individual", "Tier 2: Family", "Tier 3: Pioneer"];
+        const wrappedPriceLabels = rawPriceLabels.map(l => wrapLabel(l, 16));
+
+        new Chart(pricingCtx, {
+            type: 'bar',
+            data: {
+                labels: wrappedPriceLabels,
+                datasets: [
+                    {
+                        label: 'Crowdfunding Price ($)',
+                        data: [59, 79, 149], // Tier 1 crowdfunding price updated to $59
+                        backgroundColor: '#06b6d4',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Retail Price ($)',
+                        data: [109, 209, 418], // Tier 1 retail price updated to $109 (Tier 2 and 3 remain the same)
+                        backgroundColor: '#334155',
+                        borderRadius: 6,
+                        borderWidth: 1,
+                        borderColor: '#64748b'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#1e293b' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#cbd5e1' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: '#cbd5e1' }
+                    },
+                    tooltip: commonTooltipOptions
+                }
+            }
+        });
+    </script>
+</body>
+</html>

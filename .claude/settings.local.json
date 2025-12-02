@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Update Kickstarter Poster to v1.2.0\n\n新增AI法律合规功能展示和定价策略优化\n\n主要变更：\n- **新增Section 7**：AI法律合规Beta路线图\n  - 3个核心AI功能展示：遗嘱起草、合规分析、加密管理\n  - 紫色主题设计，与Tier 3 Pioneer呼应\n  - 展示Phase 2产品愿景\n\n- **定价策略调整**：\n  - Tier 1: $29→$59（众筹价）, $59→$109（零售价）\n  - Tier 2: 保持$79/$209不变\n  - Tier 3: 保持$149/$418不变\n  - 价格更符合市场定位和成本结构\n\n- **订阅时长明确化**：\n  - Tier 1和2明确标注\"1-Year Subscription\"\n  - Tier 3保持\"2-Year Family Plan\"\n  - 提升透明度和用户信任\n\n- **图表数据更新**：\n  - pricingChart数据反映新定价\n  - 图例标签\"Est. Market Value\"→\"Retail Price\"\n\n技术实现：\n- 新增Section 7使用纯HTML/CSS，无额外依赖\n- Grid布局展示3个AI功能卡片\n- 保持完整的响应式支持\n- 文件大小增加约2KB\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
