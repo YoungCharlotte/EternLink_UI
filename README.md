@@ -13,11 +13,16 @@ EternLink_UI/
 │   ├── v1.1.0/                  # 版本1.1.0
 │   │   ├── index.html           # 主HTML文件
 │   │   └── CHANGELOG.md         # 版本更新日志
-│   ├── v1.2.0/                  # 版本1.2.0（当前）
+│   ├── v1.2.0/                  # 版本1.2.0
 │   │   ├── index.html           # 主HTML文件
 │   │   └── CHANGELOG.md         # 版本更新日志
 │   ├── README.md                # 组件说明文档
 │   └── VERSION_COMPARISON.md    # 版本对比指南
+├── landing-page/                # 产品落地页UI
+│   ├── v1.0.0/                  # 版本1.0.0（当前）
+│   │   ├── ProductLandingPage.tsx  # React组件文件
+│   │   └── CHANGELOG.md         # 版本更新日志
+│   └── README.md                # 组件说明文档
 ├── README.md                    # 项目说明文档
 ├── VERSION_CONTROL_GUIDE.md    # 版本管理指南
 └── LICENSE                      # 许可证
@@ -37,6 +42,19 @@ EternLink_UI/
   - 深色主题
   - 无SVG依赖
 - **详情**: [组件文档](kickstarter-poster/README.md)
+
+### 2. Product Landing Page
+- **当前版本**: v1.0.0 (2025-12-03)
+- **用途**: EternLink产品落地页（单页应用）
+- **技术栈**: React, TypeScript, Framer Motion
+- **特性**:
+  - 现代化动画效果
+  - 8个完整Section展示
+  - 完全响应式设计
+  - SVG动画和路径动画
+  - 毛玻璃效果和渐变设计
+  - 类型安全（TypeScript）
+- **详情**: [组件文档](landing-page/README.md)
 
 ## 版本管理规范
 
